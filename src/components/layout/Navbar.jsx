@@ -6,14 +6,31 @@ import { profileData } from '../../data';
 export default function Navbar() {
   const { route, navigate } = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
 
+  // FIXED: Initialize state by checking localStorage or System Preference
+  const [isDark, setIsDark] = useState(() => {
+    // Check if we are in a browser environment
+    if (typeof window !== 'undefined') {
+      const savedTheme = localStorage.getItem('theme');
+      // If user has a saved preference, use it
+      if (savedTheme) {
+        return savedTheme === 'dark';
+      }
+      // Otherwise, check system preference
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    return false; // Default fallback
+  });
+
+  // FIXED: Update DOM and localStorage whenever isDark changes
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
     } else {
       root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
     }
   }, [isDark]);
 
