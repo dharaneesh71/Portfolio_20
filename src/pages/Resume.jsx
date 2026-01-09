@@ -8,10 +8,43 @@ import { Download, Briefcase, Award, Trophy, Zap, TrendingUp, Shield, Cpu, Datab
 export default function Resume() {
   const experiences = [
     {
+      id: 0, // Newest role at the top
+      company: "Commonwealth Cyber Initiative (CCI)",
+      role: "Software Development Intern",
+      project: "Web Platform & Documentation Architecture", 
+      location: "Arlington, Virginia, USA",
+      duration: "Jan 2026 – Present",
+      type: "Internship",
+      icon: <Layers className="text-indigo-500" size={24} />,
+      highlights: [
+        {
+          text: "Engineered a full-stack web solution integrating Python backend services",
+          metric: "Active Development",
+          icon: <Cpu size={16} className="text-blue-500" />
+        },
+        {
+          text: "Orchestrated backend infrastructure and containerization using OpenStack and Docker",
+          metric: "Cloud & DevOps",
+          icon: <Database size={16} className="text-purple-500" />
+        },
+        {
+          text: "Implemented automated technical documentation pipelines using Sphinx",
+          metric: "Doc Management",
+          icon: <Shield size={16} className="text-green-500" />
+        },
+        {
+          text: "Managed version control and CI/CD workflows via GitHub",
+          metric: "Code Integrity",
+          icon: <Zap size={16} className="text-yellow-500" />
+        }
+      ],
+      tech: ["Full-Stack", "Python", "OpenStack", "Docker", "Sphinx", "GitHub"]
+    },
+    {
       id: 1,
       company: "Boeing",
       role: "Software Developer",
-      project: "Confidence Scoring Framework for AI Outputs", // Added Project Name
+      project: "Confidence Scoring Framework for AI Outputs",
       location: "Remote, USA",
       duration: "Aug 2025 – May 2026",
       type: "Project Mentored by Boeing",
@@ -44,7 +77,7 @@ export default function Resume() {
       id: 2,
       company: "Samsung Prism",
       role: "Machine Learning Intern",
-      project: "Multi-Keyword Spotting System (RNNs)", // Added Project Name
+      project: "Multi-Keyword Spotting System (RNNs)",
       location: "Remote, India",
       duration: "Jun 2023 – Dec 2023",
       type: "Internship",
@@ -119,7 +152,7 @@ export default function Resume() {
   ];
 
   return (
-    <div className="py-12 px-4 sm:px-6 lg:px-8">
+    <div className="py-12 px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-12">
