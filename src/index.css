@@ -4,10 +4,11 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-900 dark:bg-black dark:text-white overflow-x-hidden transition-colors duration-300;
+    /* Set the base background to black */
+    @apply bg-black text-white overflow-x-hidden transition-colors duration-300;
   }
   
-  /* Standard CSS syntax for scrollbar (No nesting) */
+  /* Custom Scrollbar */
   body::-webkit-scrollbar {
     width: 8px;
   }
@@ -17,11 +18,11 @@
   }
   
   body::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+    @apply bg-gray-700 rounded-full;
   }
   
   body::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-400 dark:bg-gray-600;
+    @apply bg-gray-600;
   }
 }
 

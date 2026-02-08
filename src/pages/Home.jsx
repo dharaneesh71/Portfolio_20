@@ -67,7 +67,6 @@ export default function Home() {
     <div className="relative z-10">
       
       {/* --- HERO SECTION --- */}
-      {/* Reduced top padding further to pt-10 */}
       <section className="pt-10 pb-10 px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
@@ -78,19 +77,19 @@ export default function Home() {
           {/* Text Content */}
           <div className="space-y-8">
             <motion.div variants={itemVariants}>
-              <span className="px-4 py-2 rounded-full bg-blue-500/10 text-blue-300 dark:text-blue-300 text-sm font-mono border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+              <span className="px-4 py-2 rounded-full bg-blue-500/10 text-blue-300 text-sm font-mono border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
                 M.Eng Student at Virginia Tech
               </span>
             </motion.div>
             
-            <motion.h1 variants={itemVariants} className="text-5xl sm:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+            <motion.h1 variants={itemVariants} className="text-5xl sm:text-7xl font-extrabold tracking-tight text-white">
               Hi, I'm <br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-600 to-pink-600 animate-gradient-x">
                 {profileData.name.split(' ')[0]}
               </span>
             </motion.h1>
             
-            <motion.p variants={itemVariants} className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg">
+            <motion.p variants={itemVariants} className="text-xl text-gray-400 leading-relaxed max-w-lg">
               {profileData.bio}
             </motion.p>
             
@@ -104,7 +103,7 @@ export default function Home() {
               <a 
                 href={profileData.resume.pdf} 
                 download 
-                className="px-8 py-4 bg-gray-100 dark:bg-white/5 text-gray-800 dark:text-white border dark:border-white/10 rounded-xl font-bold hover:bg-gray-200 dark:hover:bg-white/10 transition-all flex items-center gap-2"
+                className="px-8 py-4 bg-white/5 text-white border border-white/10 rounded-xl font-bold hover:bg-white/10 transition-all flex items-center gap-2"
               >
                 <Download size={18} /> Resume
               </a>
@@ -122,7 +121,7 @@ export default function Home() {
                   href={social.href}
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="p-3 bg-gray-100 dark:bg-white/5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 hover:text-blue-500 dark:hover:text-blue-400 transition-all border dark:border-white/5"
+                  className="p-3 bg-white/5 rounded-lg text-gray-300 hover:bg-white/10 hover:text-blue-400 transition-all border border-white/5"
                 >
                   <social.icon size={24} />
                 </a>
@@ -133,11 +132,11 @@ export default function Home() {
           {/* 3D Tilt Image */}
           <motion.div variants={itemVariants} className="flex justify-center lg:justify-end relative lg:-mt-24">
             <Tilt tiltMaxAngleX={25} tiltMaxAngleY={25} scale={1.05} transitionSpeed={2500} className="relative z-10">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur-[80px] opacity-30 dark:opacity-30 animate-pulse"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur-[80px] opacity-30 animate-pulse"></div>
               <img
                 src={profileData.headshot}
                 alt="Profile"
-                className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full object-cover border-4 border-white dark:border-white/10 shadow-2xl"
+                className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full object-cover border-4 border-white/10 shadow-2xl"
               />
             </Tilt>
           </motion.div>
@@ -153,7 +152,7 @@ export default function Home() {
           transition={{ duration: 0.6 }}
           className="max-w-7xl mx-auto"
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+          <h2 className="text-4xl font-bold text-white mb-8 text-center">
             Technical <span className="text-blue-500">Skills</span>
           </h2>
 
@@ -162,13 +161,13 @@ export default function Home() {
               <motion.div 
                 key={index}
                 whileHover={{ y: -5 }}
-                className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-white/10 p-8 rounded-2xl shadow-lg dark:shadow-none hover:border-blue-500/30 transition-all"
+                className="bg-gray-900/50 border border-white/10 p-8 rounded-2xl transition-all"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-gray-100 dark:bg-white/5 rounded-xl">
+                  <div className="p-3 bg-white/5 rounded-xl">
                     {skill.icon}
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-white">
                     {skill.category}
                   </h3>
                 </div>
@@ -177,7 +176,7 @@ export default function Home() {
                   {skill.items.map((item, idx) => (
                     <span 
                       key={idx}
-                      className="px-3 py-1.5 text-sm font-medium bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300 rounded-lg border border-transparent transition-colors cursor-default"
+                      className="px-3 py-1.5 text-sm font-medium bg-white/5 text-gray-300 rounded-lg border border-transparent transition-colors cursor-default"
                     >
                       {item}
                     </span>
@@ -199,8 +198,8 @@ export default function Home() {
           className="max-w-7xl mx-auto"
         >
           <div className="flex justify-between items-end mb-8">
-            <h2 className="text-4xl font-bold text-gray-900 dark:text-white">Featured Projects</h2>
-            <Link to="/projects" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hidden sm:flex items-center gap-1">
+            <h2 className="text-4xl font-bold text-white">Featured Projects</h2>
+            <Link to="/projects" className="text-blue-400 hover:text-blue-300 hidden sm:flex items-center gap-1">
               View all <ChevronRight size={16} />
             </Link>
           </div>

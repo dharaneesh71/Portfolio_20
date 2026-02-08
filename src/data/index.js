@@ -16,7 +16,7 @@ export const profileData = {
     pdf: "/assets/resume.pdf",
     lastUpdated: "2025-01-01"
   },
-  headshot: "/assets/headshot.jpg",
+  headshot: "/assets/headshot.jpeg",
   featuredProjectIds: ["federated-learning-healthcare", "malware-detection-knn", "drone-intrusion-detection"]
 };
 

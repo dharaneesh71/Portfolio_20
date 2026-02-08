@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from './context/RouterContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-// import UnifiedChatbot from './components/UnifiedChatbot'; // REMOVED
 
 // Immersive Components
 import ParticleBackground from './components/canvas/ParticleBackground';
@@ -20,6 +19,12 @@ import NotFound from './pages/NotFound';
 export default function App() {
   const { route } = useRouter();
 
+  // FORCE DARK MODE CLASS ON MOUNT
+  // This ensures components like ParticleBackground know to render white stars
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
+
   let Page = Home;
   if (route.startsWith('/projects/')) {
     Page = ProjectDetail;
@@ -36,13 +41,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen text-gray-900 dark:text-white font-sans relative selection:bg-blue-500 selection:text-white">
+    // Removed 'bg-black' from here to ensure ParticleBackground isn't covered.
+    // The background color is handled by index.css on the body tag.
+    <div className="min-h-screen text-white font-sans relative selection:bg-blue-500 selection:text-white">
       
       {/* LAYER 1: 3D Background */}
       <ParticleBackground />
       
-      {/* LAYER 2: Spotlight (Dark mode only) */}
-      <div className="hidden dark:block">
+      {/* LAYER 2: Spotlight */}
+      <div className="block">
         <Spotlight />
       </div>
 
@@ -54,9 +61,6 @@ export default function App() {
         </main>
         <Footer />
       </div>
-      
-      {/* LAYER 4: Chatbot - REMOVED */}
-      {/* <UnifiedChatbot /> */}
     </div>
   );
 }

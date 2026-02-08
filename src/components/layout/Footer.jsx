@@ -1,6 +1,5 @@
 import React from "react";
 import { Github, Linkedin, GraduationCap, Mail } from "lucide-react";
-// CHANGE THIS LINE: Go up two levels to find data.js
 import { profileData } from "../../data"; 
 
 export default function Footer() {
@@ -14,7 +13,7 @@ export default function Footer() {
         </p>
 
         {/* Social Icons */}
-        <div className="flex items-center gap-6 pr-20 md:pr-24"> 
+        <div className="flex items-center gap-6 pr-0 md:pr-0"> 
           
           <a 
             href={profileData.socials.github} 
@@ -44,7 +43,7 @@ export default function Footer() {
           </a>
 
           <a 
-            href={`mailto:${profileData.email || 'your.email@example.com'}`} 
+            href={`mailto:${profileData.email}`} 
             className="text-gray-400 hover:text-white transition-colors"
           >
             <Mail size={20} />

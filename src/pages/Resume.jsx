@@ -8,7 +8,7 @@ import { Download, Briefcase, Award, Trophy, Zap, TrendingUp, Shield, Cpu, Datab
 export default function Resume() {
   const experiences = [
     {
-      id: 0, // Newest role at the top
+      id: 0,
       company: "Commonwealth Cyber Initiative (CCI)",
       role: "Software Development Intern",
       project: "Web Platform & Documentation Architecture", 
@@ -160,7 +160,7 @@ export default function Resume() {
             <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent mb-2">
               Experience
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-gray-400">
               Professional journey and technical expertise
             </p>
           </div>
@@ -179,7 +179,7 @@ export default function Resume() {
           {experiences.map((exp) => (
             <div 
               key={exp.id}
-              className="bg-white/5 dark:bg-gray-900/30 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all duration-300"
+              className="bg-gray-900/30 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all duration-300"
             >
               {/* Company Header */}
               <div className="flex items-start gap-4 mb-6">
@@ -314,12 +314,12 @@ export default function Resume() {
         </div>
 
         {/* PDF Viewer */}
-        <div className="bg-white/5 dark:bg-gray-900/30 backdrop-blur-md border border-white/10 rounded-2xl p-8">
+        <div className="bg-gray-900/30 backdrop-blur-md border border-white/10 rounded-2xl p-8">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
             <Briefcase size={24} className="text-blue-500" />
             Full Resume
           </h2>
-          <div className="h-[500px] sm:h-[600px] md:h-[800px] bg-white dark:bg-gray-800 rounded-xl overflow-hidden overflow-y-auto custom-scrollbar">
+          <div className="h-[500px] sm:h-[600px] md:h-[800px] bg-gray-800 rounded-xl overflow-hidden overflow-y-auto custom-scrollbar">
             <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
               <Viewer fileUrl={profileData.resume.pdf} />
             </Worker>

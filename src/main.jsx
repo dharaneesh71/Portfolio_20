@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { ThemeProvider } from './context/ThemeContext';
+// ThemeProvider removed
 import { Router } from './context/RouterContext';
 import './index.css';
 
@@ -12,11 +12,9 @@ import "yet-another-react-lightbox/styles.css";
 
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <ThemeProvider>
-      <Router>
-    	  <App />
-  	  </Router>
-  	</ThemeProvider>
-  </React.StrictMode>
+  <React.StrictMode>
+      <Router>
+        <App />
+      </Router>
+  </React.StrictMode>
 );
